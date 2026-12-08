@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Catálogo de productos</h1>
+<table>
+  <caption>Productos activos</caption>
+  <thead><tr><th scope="col">Código</th><th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col" class="num">Precio (S/)</th></tr></thead>
+  <tbody>
+    <tr th:each="p : ${productos}">
+      <td th:text="${p.codigo}"></td>
+      <td th:text="${p.nombre}"></td>
+      <td th:text="${p.categoria}"></td>
+      <td class="num" th:text="${#numbers.formatDecimal(p.precio,1,2)}"></td>
+    </tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

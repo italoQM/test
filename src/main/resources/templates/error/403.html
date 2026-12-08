@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso denegado')}"></head>
+<body>
+<main id="contenido">
+  <h1>Acceso denegado</h1>
+  <p>Su rol no tiene permiso para ver esta página.</p>
+  <p><a th:href="@{/}">Volver al inicio</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Bienvenido, <span sec:authentication="name">usuario</span></h1>
+<p>Sistema de pedidos, despacho y devoluciones de King Kong. Use el menú superior para acceder a las funciones habilitadas para su rol.</p>
+<p>Rol: <strong sec:authentication="principal.authorities">ROLE_</strong></p>
+</main>
+</body>
+</html>

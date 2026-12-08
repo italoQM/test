@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Devoluciones')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Registrar devolución</h1>
+<form th:action="@{/devoluciones}" method="post">
+  <label for="clienteId">Cliente</label>
+  <select id="clienteId" name="clienteId" required>
+    <option value="">Seleccione un cliente</option>
+    <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre}"></option>
+  </select>
+  <label for="productoId">Producto</label>
+  <select id="productoId" name="productoId" required>
+    <option value="">Seleccione un producto</option>
+    <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.nombre}"></option>
+  </select>
+  <label for="cantidad">Cantidad</label>
+  <input id="cantidad" name="cantidad" type="number" min="1" required>
+  <label for="motivo">Motivo</label>
+  <input id="motivo" name="motivo" type="text" maxlength="200" required>
+  <p><button class="btn" type="submit">Registrar devolución</button></p>
+</form>
+<h2>Últimas devoluciones</h2>
+<p th:if="${#lists.isEmpty(ultimas)}">Sin devoluciones registradas.</p>
+<table th:unless="${#lists.isEmpty(ultimas)}">
+  <caption>Últimas 10 devoluciones</caption>
+  <thead><tr><th scope="col">N.º</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Detalle</th><th scope="col">Motivo</th></tr></thead>
+  <tbody>
+    <tr th:each="d : ${ultimas}">
+      <td th:text="${d.id}"></td>
+      <td th:text="${#temporals.format(d.fecha,'dd/MM/yyyy HH:mm')}"></td>
+      <td th:text="${d.cliente.nombre}"></td>
+      <td><ul class="items"><li th:each="x : ${d.detalles}" th:text="|${x.producto.nombre} × ${x.cantidad}|"></li></ul></td>
+      <td th:text="${d.motivo}"></td>
+    </tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

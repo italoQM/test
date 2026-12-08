@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · San Roque S.A.'">San Roque S.A.</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="barra" th:fragment="nav">
+  <div>
+    <span class="marca">San Roque S.A.</span>
+    <span class="sesion" sec:authorize="isAuthenticated()">
+      <span sec:authentication="name">usuario</span>
+      <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    </span>
+  </div>
+  <nav aria-label="Menú principal" sec:authorize="isAuthenticated()">
+    <ul>
+      <li><a th:href="@{/}">Inicio</a></li>
+      <li><a th:href="@{/productos}">Productos</a></li>
+      <li sec:authorize="hasAnyRole('VENDEDOR','DISTRIBUIDOR')"><a th:href="@{/pedidos/nuevo}">Nuevo pedido</a></li>
+      <li sec:authorize="hasAnyRole('VENDEDOR','DISTRIBUIDOR')"><a th:href="@{/pedidos/mis-pedidos}">Mis pedidos</a></li>
+      <li sec:authorize="hasRole('ALMACEN')"><a th:href="@{/pedidos/confirmar}">Confirmar pedidos</a></li>
+      <li sec:authorize="hasAnyRole('ALMACEN','LOGISTICA','PRODUCCION')"><a th:href="@{/stock/planta}">Stock de planta</a></li>
+      <li sec:authorize="hasRole('LOGISTICA')"><a th:href="@{/despachos/nuevo}">Despachos</a></li>
+      <li sec:authorize="hasAnyRole('VENDEDOR','DISTRIBUIDOR','LOGISTICA')"><a th:href="@{/devoluciones/nueva}">Devoluciones</a></li>
+      <li sec:authorize="hasAnyRole('ALMACEN','LOGISTICA','PRODUCCION')"><a th:href="@{/reportes}">Reportes</a></li>
+    </ul>
+  </nav>
+</header>
+<div th:fragment="flash">
+  <p class="msg ok" role="status" th:if="${ok}" th:text="${ok}"></p>
+  <p class="msg error" role="alert" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>

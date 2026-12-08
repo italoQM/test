@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Confirmar pedidos')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Pedidos por confirmar</h1>
+<p th:if="${#lists.isEmpty(pedidos)}">No hay pedidos pendientes de confirmación.</p>
+<table th:unless="${#lists.isEmpty(pedidos)}">
+  <caption>Pedidos en estado REGISTRADO</caption>
+  <thead><tr><th scope="col">N.º</th><th scope="col">Cliente</th><th scope="col">Detalle</th><th scope="col" class="num">Total (S/)</th><th scope="col">Acción</th></tr></thead>
+  <tbody>
+    <tr th:each="p : ${pedidos}">
+      <td th:text="${p.id}"></td>
+      <td th:text="${p.cliente.nombre}"></td>
+      <td><ul class="items"><li th:each="d : ${p.detalles}" th:text="|${d.producto.nombre} × ${d.cantidad}|"></li></ul></td>
+      <td class="num" th:text="${#numbers.formatDecimal(p.total,1,2)}"></td>
+      <td>
+        <form th:action="@{/pedidos/confirmar/{id}(id=${p.id})}" method="post">
+          <button class="btn" type="submit" th:attr="aria-label=|Confirmar pedido ${p.id}|">Confirmar</button>
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

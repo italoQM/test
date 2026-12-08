@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Reportes</h1>
+<div class="tarjetas" role="list">
+  <div class="tarjeta" role="listitem">Pedidos registrados<strong th:text="${registrados}">0</strong></div>
+  <div class="tarjeta" role="listitem">Pedidos confirmados<strong th:text="${confirmados}">0</strong></div>
+  <div class="tarjeta" role="listitem">Pedidos despachados<strong th:text="${despachados}">0</strong></div>
+  <div class="tarjeta" role="listitem">Guías emitidas<strong th:text="${guias}">0</strong></div>
+  <div class="tarjeta" role="listitem">Devoluciones<strong th:text="${devoluciones}">0</strong></div>
+</div>
+<h2>Productos con stock bajo (menos de <span th:text="${umbral}">50</span> unidades)</h2>
+<p th:if="${#lists.isEmpty(stockBajo)}">Ningún producto bajo el umbral.</p>
+<table th:unless="${#lists.isEmpty(stockBajo)}">
+  <caption>Alertas de stock en planta</caption>
+  <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Cantidad</th></tr></thead>
+  <tbody>
+    <tr th:each="s : ${stockBajo}"><td th:text="${s.producto.nombre}"></td><td class="num" th:text="${s.cantidad}"></td></tr>
+  </tbody>
+</table>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Stock de planta')}"></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="contenido">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<h1>Stock de planta</h1>
+<table>
+  <caption>Unidades disponibles por producto</caption>
+  <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Cantidad</th></tr></thead>
+  <tbody>
+    <tr th:each="s : ${stocks}">
+      <td th:text="${s.producto.nombre}"></td>
+      <td class="num" th:text="${s.cantidad}"></td>
+    </tr>
+  </tbody>
+</table>
+<section sec:authorize="hasAnyRole('ALMACEN','PRODUCCION')" aria-labelledby="h-ingreso">
+  <h2 id="h-ingreso">Registrar ingreso de producción</h2>
+  <form th:action="@{/stock/planta/ingreso}" method="post">
+    <label for="productoId">Producto</label>
+    <select id="productoId" name="productoId" required>
+      <option value="">Seleccione un producto</option>
+      <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.nombre}"></option>
+    </select>
+    <label for="cantidad">Cantidad</label>
+    <input id="cantidad" name="cantidad" type="number" min="1" required>
+    <p><button class="btn" type="submit">Registrar ingreso</button></p>
+  </form>
+</section>
+</main>
+</body>
+</html>
